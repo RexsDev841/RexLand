@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Archivo', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --rex-bg: #090b0a;
+    --rex-surface: #121613;
+    --rex-accent: #22c55e;
+    --rex-text: #e5ebe6;
+    --rex-border: #28332a;
+    --rex-border-style: solid;
+    --rex-border-width: 1px;
+    --rex-radius: 3px;
+    --rex-font: 'Plus Jakarta Sans', sans-serif;
+    --rex-header-bg: #121613;
+    --rex-header-subbg: rgba(0, 0, 0, 0.25);
+    --rex-header-text: #e5ebe6;
+    --rex-input-bg: rgba(0, 0, 0, 0.45);
+    --rex-muted-bg: rgba(0, 0, 0, 0.34);
+    --rex-divider: rgba(255, 255, 255, 0.1);
+    --rex-btn-text: #041207;
+  }
+
+  body {
+    font-family: var(--rex-font, var(--font-sans));
+    background-color: var(--rex-bg);
+    color: var(--rex-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--rex-font, var(--font-display));
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Theme-reactive retro 2008-2010, Cuánto Cabrón & Frutiger Aero surfaces */
+.rex-themed-surface {
+  background-color: var(--rex-surface);
+  color: var(--rex-text);
+  border-color: var(--rex-border);
+  border-style: var(--rex-border-style);
+  border-width: var(--rex-border-width);
+  border-radius: var(--rex-radius);
+}
+
+.rex-aero-active .rex-themed-surface {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 24px rgba(2, 132, 199, 0.22);
+}
+
+.rex-themed-border {
+  border-color: var(--rex-border);
+  border-style: var(--rex-border-style);
+  border-width: var(--rex-border-width);
+  border-radius: var(--rex-radius);
+}
+
+.rex-themed-header {
+  background: var(--rex-header-bg);
+  color: var(--rex-header-text);
+  border-bottom-color: var(--rex-border);
+  border-bottom-width: var(--rex-border-width);
+  border-bottom-style: var(--rex-border-style);
+}
+
+.rex-aero-active .rex-themed-header {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.rex-themed-subbar {
+  background: var(--rex-header-subbg);
+  color: var(--rex-subbar-text, var(--rex-header-text));
+}
+
+.rex-themed-footer {
+  background-color: var(--rex-surface);
+  color: var(--rex-text);
+  border-top-color: var(--rex-border);
+  border-top-width: var(--rex-border-width);
+  border-top-style: var(--rex-border-style);
+}
+
+.rex-input {
+  background-color: var(--rex-input-bg);
+  color: var(--rex-text);
+  border-color: var(--rex-border);
+  border-style: solid;
+  border-width: 1px;
+  border-radius: var(--rex-radius);
+}
+
+.rex-input::placeholder {
+  color: color-mix(in srgb, var(--rex-text) 55%, transparent);
+}
+
+.rex-subpanel {
+  background-color: var(--rex-muted-bg);
+  color: var(--rex-text);
+}
+
+.rex-divider {
+  border-color: var(--rex-divider);
+}
+
+.rex-accent-text {
+  color: var(--rex-accent);
+}
+
+.rex-accent-fill {
+  background-color: var(--rex-accent);
+  color: var(--rex-btn-text);
+}
+
+.rex-bevel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.rex-green-btn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--rex-accent, #22c55e) 88%, #fff 12%) 0%,
+    var(--rex-accent, #22c55e) 52%,
+    color-mix(in srgb, var(--rex-accent, #22c55e) 78%, #000) 100%
+  );
+  color: var(--rex-btn-text, #041207);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.rex-green-btn:hover {
+  filter: brightness(1.07);
+}
+
+.rex-dark-btn {
+  background-color: var(--rex-muted-bg);
+  color: var(--rex-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.rex-dark-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Frutiger Aero floating translucent soap bubbles */
+@keyframes rex-bubble-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-28px) translateX(12px) scale(1.06);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.65;
+  }
+}
+
+.rex-aero-bubble {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(186, 230, 253, 0.45) 36%,
+    rgba(56, 189, 248, 0.22) 68%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset -6px -8px 14px rgba(14, 165, 233, 0.28),
+    inset 4px 5px 10px rgba(255, 255, 255, 0.8),
+    0 6px 20px rgba(12, 74, 110, 0.18);
+  animation: rex-bubble-float 8s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--rex-border, #28302a) 80%, #888);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rex-accent, #16a34a);
+}
+
+@keyframes rex-nudge-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  12% { transform: translate3d(-10px, -6px, 0); }
+  25% { transform: translate3d(10px, 6px, 0); }
+  38% { transform: translate3d(-12px, 5px, 0); }
+  50% { transform: translate3d(12px, -5px, 0); }
+  62% { transform: translate3d(-8px, -4px, 0); }
+  75% { transform: translate3d(8px, 4px, 0); }
+  88% { transform: translate3d(-4px, 2px, 0); }
+}
+
+.rex-nudge-active {
+  animation: rex-nudge-shake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rex-nudge-active,
+  .rex-aero-bubble {
+    animation: none;
+  }
+}
+
+/* MS Paint Ultra-Lightweight Mode for very low-end devices (0 blur, 0 shadows, 0 gradients, 0 animations) */
+.rex-paint-active,
+.rex-paint-active *,
+.rex-paint-active *::before,
+.rex-paint-active *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.rex-paint-active .rex-bevel,
+.rex-paint-active .rex-themed-surface,
+.rex-paint-active .rex-themed-header,
+.rex-paint-active .rex-dark-btn {
+  box-shadow: none !important;
+}
+
+.rex-paint-active .rex-green-btn {
+  background: var(--rex-accent) !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+.rex-paint-active .rex-green-btn:hover,
+.rex-paint-active .rex-dark-btn:hover {
+  filter: none !important;
+}
+
+.rex-paint-active .group:hover img,
+.rex-paint-active article:hover {
+  transform: none !important;
+}
+
+.rex-paint-active .animate-pulse {
+  animation: none !important;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "RexLand",
+  "description": "Plataforma de videos largos con estética retro 2008-2010 y algoritmo justo para creadores emergentes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
